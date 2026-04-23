@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthPro - Admin Panel</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="dashboard.html">
+                <i class="fas fa-heartbeat"></i> Health<span class="text-white">Pro</span> Admin
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h2 class="fw-bold mb-4">Database Management</h2>
+        
+        <div class="row">
+            <!-- Add Medicine Form -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-primary text-white fw-semibold">
+                        <i class="fas fa-pills me-2"></i>Add Medicine
+                    </div>
+                    <div class="card-body">
+                        <form id="addMedicineForm" onsubmit="event.preventDefault(); submitData('medicines', 'addMedicineBtn');">
+                            <input type="hidden" id="med_id" value="">
+                            <input type="text" id="med_name" class="form-control mb-2" placeholder="Medicine Name" required>
+                            <input type="text" id="med_category" class="form-control mb-2" placeholder="Category (e.g. Vitamins)" required>
+                            <input type="text" id="med_price" class="form-control mb-2" placeholder="Price (e.g. $10.00)" required>
+                            <input type="text" id="med_image" class="form-control mb-3" placeholder="Image URL" value="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=300&h=200" required>
+                            <button type="submit" id="addMedicineBtn" class="btn btn-primary w-100">Add to MongoDB</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Doctor Form -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-success text-white fw-semibold">
+                        <i class="fas fa-user-md me-2"></i>Add Doctor
+                    </div>
+                    <div class="card-body">
+                        <form id="addDoctorForm" onsubmit="event.preventDefault(); submitData('doctors', 'addDoctorBtn');">
+                            <input type="hidden" id="doc_id" value="">
+                            <input type="text" id="doc_name" class="form-control mb-2" placeholder="Doctor Name" required>
+                            <input type="text" id="doc_specialty" class="form-control mb-2" placeholder="Specialty (lower case e.g. orthopaedic)" required>
+                            <input type="number" id="doc_rating" class="form-control mb-2" step="0.1" placeholder="Rating (e.g. 4.8)" required>
+                            <input type="text" id="doc_distance" class="form-control mb-2" placeholder="Distance (e.g. 2 km away)" required>
+                            <input type="text" id="doc_fee" class="form-control mb-2" placeholder="Fee (e.g. $50)" required>
+                            <input type="text" id="doc_image" class="form-control mb-3" placeholder="Image URL" value="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=300&h=200" required>
+                            <button type="submit" id="addDoctorBtn" class="btn btn-success w-100">Add to MongoDB</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Nurse Form -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-info text-white fw-semibold">
+                        <i class="fas fa-user-nurse me-2"></i>Add Nurse
+                    </div>
+                    <div class="card-body">
+                        <form id="addNurseForm" onsubmit="event.preventDefault(); submitData('nurses', 'addNurseBtn');">
+                            <input type="hidden" id="nur_id" value="">
+                            <input type="text" id="nur_name" class="form-control mb-2" placeholder="Nurse Name" required>
+                            <input type="text" id="nur_type" class="form-control mb-2" placeholder="Type (e.g. ICU Specialist)" required>
+                            <input type="number" id="nur_rating" class="form-control mb-2" step="0.1" placeholder="Rating (e.g. 4.8)" required>
+                            <input type="text" id="nur_distance" class="form-control mb-2" placeholder="Distance (e.g. 1.2 km away)" required>
+                            <input type="text" id="nur_location" class="form-control mb-2" placeholder="City (lower case e.g. mumbai)" required>
+                            <input type="text" id="nur_hourlyRate" class="form-control mb-2" placeholder="Hourly Rate (e.g. $30/hr)" required>
+                            <input type="text" id="nur_image" class="form-control mb-3" placeholder="Image URL" value="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&q=80&w=300&h=200" required>
+                            <button type="submit" id="addNurseBtn" class="btn btn-info text-white w-100">Add to MongoDB</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap & JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        async function submitData(type, btnId) {
+            const btn = document.getElementById(btnId);
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Saving...';
+            btn.disabled = true;
+
+            let payload = {};
+            let formId = '';
+
+            if(type === 'medicines') {
+                formId = 'addMedicineForm';
+                payload = {
+                    id: Math.floor(Math.random() * 10000),
+                    name: document.getElementById('med_name').value,
+                    category: document.getElementById('med_category').value,
+                    price: document.getElementById('med_price').value,
+                    image: document.getElementById('med_image').value
+                };
+            } else if(type === 'doctors') {
+                formId = 'addDoctorForm';
+                payload = {
+                    id: Math.floor(Math.random() * 10000),
+                    name: document.getElementById('doc_name').value,
+                    specialty: document.getElementById('doc_specialty').value,
+                    rating: parseFloat(document.getElementById('doc_rating').value),
+                    distance: document.getElementById('doc_distance').value,
+                    fee: document.getElementById('doc_fee').value,
+                    image: document.getElementById('doc_image').value
+                };
+            } else if(type === 'nurses') {
+                formId = 'addNurseForm';
+                payload = {
+                    id: Math.floor(Math.random() * 10000),
+                    name: document.getElementById('nur_name').value,
+                    type: document.getElementById('nur_type').value,
+                    rating: parseFloat(document.getElementById('nur_rating').value),
+                    distance: document.getElementById('nur_distance').value,
+                    location: document.getElementById('nur_location').value,
+                    hourlyRate: document.getElementById('nur_hourlyRate').value,
+                    image: document.getElementById('nur_image').value
+                };
+            }
+
+            try {
+                const res = await fetch(`http://localhost:5000/api/${type}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                
+                if(result.success) {
+                    alert(`${type} added successfully to MongoDB!`);
+                    document.getElementById(formId).reset();
+                } else {
+                    alert('Error saving data!');
+                }
+            } catch(e) {
+                alert('Connection to backend failed. Make sure backend is running.');
+            }
+
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    </script>
+</body>
+</html>

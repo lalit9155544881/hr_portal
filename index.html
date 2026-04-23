@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthPro - Digital Healthcare Redefined</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts included in styles.css -->
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="split-layout fade-in">
+        <!-- Left Side: Branding / Hero Imagery -->
+        <div class="split-hero">
+            <div class="hero-content slide-up delay-1">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-white rounded-circle p-2 me-3 shadow-sm d-flex justify-content-center align-items-center pulse-animation" style="width: 50px; height: 50px;">
+                        <i class="fas fa-heartbeat text-primary fs-3"></i>
+                    </div>
+                    <h1 class="fw-bold mb-0 text-white brand-font fs-2">Health<span class="text-info">Pro</span></h1>
+                </div>
+                <h2 class="display-5 fw-bold mb-3 brand-font">Your Health,<br>Our Priority.</h2>
+                <p class="lead text-white-50 mb-0">Experience the next generation of digital healthcare. Book top specialists, hire professional home care nurses, and order prescribed medicines—securely, from one premium platform.</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Auth Forms -->
+        <div class="split-form-container">
+            <div class="card glass-card border-0 w-100 slide-up delay-2" style="max-width: 450px;">
+                <div class="card-body p-4 p-md-5">
+                    
+                    <div class="text-center mb-4 d-lg-none">
+                        <i class="fas fa-heartbeat text-primary mb-2" style="font-size: 2.5rem;"></i>
+                        <h3 class="fw-bold text-primary brand-font">Health<span class="text-info">Pro</span></h3>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+                        <div class="mb-4">
+                            <h3 class="fw-bold brand-font text-dark mb-1">Welcome Back</h3>
+                            <p class="text-muted small">Access your patient dashboard securely.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="input-icon-wrapper form-floating">
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                                <i class="fas fa-envelope"></i>
+                                <label for="email" style="padding-left: 3rem;">Email address</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-icon-wrapper form-floating">
+                                <input type="password" class="form-control" id="password" placeholder="Password" required>
+                                <i class="fas fa-lock"></i>
+                                <label for="password" style="padding-left: 3rem;">Password</label>
+                            </div>
+                        </div>
+                        
+                        <div id="loginError" class="text-danger small fw-bold mb-3 d-none"><i class="fas fa-exclamation-circle me-1"></i><span></span></div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label text-muted small" for="rememberMe">Remember me</label>
+                            </div>
+                            <a href="javascript:void(0)" class="text-primary small text-decoration-none fw-semibold" onclick="showForm('forgot')">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" id="loginBtn" class="btn btn-primary-custom w-100 py-3 mb-4 fs-6 text-uppercase tracking-wider">Sign In <i class="fas fa-arrow-right ms-2"></i></button>
+
+                        <div class="text-center text-muted small">
+                            Don't have an account? <a href="javascript:void(0)" class="text-primary fw-bold text-decoration-none ms-1" onclick="showForm('register')">Create one now</a>
+                        </div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" class="d-none" onsubmit="event.preventDefault(); handleRegister();">
+                        <div class="mb-4">
+                            <h3 class="fw-bold brand-font text-dark mb-1">Join HealthPro</h3>
+                            <p class="text-muted small">Start your seamless healthcare journey.</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="input-icon-wrapper form-floating">
+                                <input type="text" class="form-control" id="regName" placeholder="Full Name" required>
+                                <i class="fas fa-user"></i>
+                                <label for="regName" style="padding-left: 3rem;">Full Name</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-icon-wrapper form-floating">
+                                <input type="email" class="form-control" id="regEmail" placeholder="name@example.com" required>
+                                <i class="fas fa-envelope"></i>
+                                <label for="regEmail" style="padding-left: 3rem;">Email address</label>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="input-icon-wrapper form-floating">
+                                <input type="password" class="form-control" id="regPassword" placeholder="Password" required>
+                                <i class="fas fa-lock"></i>
+                                <label for="regPassword" style="padding-left: 3rem;">Create a password</label>
+                            </div>
+                        </div>
+                        
+                        <div id="registerError" class="text-danger small fw-bold mb-3 d-none"><i class="fas fa-exclamation-circle me-1"></i><span></span></div>
+                        
+                        <button type="submit" id="registerBtn" class="btn btn-secondary-custom w-100 py-3 mb-4 fs-6 text-uppercase tracking-wider">Create Account <i class="fas fa-user-plus ms-2"></i></button>
+
+                        <div class="text-center text-muted small">
+                            Already have an account? <a href="javascript:void(0)" class="text-primary fw-bold text-decoration-none ms-1" onclick="showForm('login')">Sign In</a>
+                        </div>
+                    </form>
+
+                    <!-- Forgot Password Form -->
+                    <form id="forgotForm" class="d-none" onsubmit="event.preventDefault(); handleForgotPassword();">
+                        <div class="mb-4 text-center">
+                            <div class="bg-light rounded-circle d-inline-block p-3 mb-3">
+                                <i class="fas fa-key text-warning fs-3"></i>
+                            </div>
+                            <h3 class="fw-bold brand-font text-dark mb-1">Reset Password</h3>
+                            <p class="text-muted small">We'll help you get back to your account.</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="input-icon-wrapper form-floating">
+                                <input type="email" class="form-control" id="forgotEmail" placeholder="name@example.com" required>
+                                <i class="fas fa-envelope"></i>
+                                <label for="forgotEmail" style="padding-left: 3rem;">Email address</label>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="input-icon-wrapper form-floating">
+                                <input type="password" class="form-control" id="newPassword" placeholder="New Password" required>
+                                <i class="fas fa-lock"></i>
+                                <label for="newPassword" style="padding-left: 3rem;">New Password</label>
+                            </div>
+                        </div>
+                        
+                        <div id="forgotError" class="small fw-bold mb-3 d-none"></div>
+                        
+                        <button type="submit" id="forgotBtn" class="btn btn-primary-custom w-100 py-3 mb-4 fs-6 text-uppercase tracking-wider">Update Password <i class="fas fa-check ms-2"></i></button>
+
+                        <div class="text-center text-muted small">
+                            Remembered it? <a href="javascript:void(0)" class="text-primary fw-bold text-decoration-none ms-1" onclick="showForm('login')">Back to Sign In</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & App JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        function showForm(formType) {
+            document.getElementById('loginForm').classList.add('d-none');
+            document.getElementById('registerForm').classList.add('d-none');
+            document.getElementById('forgotForm').classList.add('d-none');
+            
+            if(formType === 'login') {
+                document.getElementById('loginForm').classList.remove('d-none');
+                document.getElementById('loginForm').classList.add('fade-in');
+            }
+            else if(formType === 'register') {
+                document.getElementById('registerForm').classList.remove('d-none');
+                document.getElementById('registerForm').classList.add('fade-in');
+            }
+            else if(formType === 'forgot') {
+                document.getElementById('forgotForm').classList.remove('d-none');
+                document.getElementById('forgotForm').classList.add('fade-in');
+            }
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+            const originalBtn = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+            btn.disabled = true;
+            errorDiv.classList.add('d-none');
+            
+            const success = await HealthProApp.login(email, pass);
+            
+            if(!success) {
+                errorDiv.querySelector('span').innerText = "Invalid Email or Password.";
+                errorDiv.classList.remove('d-none');
+                btn.innerHTML = originalBtn;
+                btn.disabled = false;
+            }
+        }
+
+        async function handleRegister() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPassword').value;
+            const errorDiv = document.getElementById('registerError');
+            const btn = document.getElementById('registerBtn');
+            const originalBtn = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Securing Account...';
+            btn.disabled = true;
+            errorDiv.classList.add('d-none');
+
+            const result = await HealthProApp.register(name, email, pass);
+
+            if(result !== true) {
+                errorDiv.querySelector('span').innerText = result; 
+                errorDiv.classList.remove('d-none');
+                btn.innerHTML = originalBtn;
+                btn.disabled = false;
+            } else {
+                alert("Account created successfully! Please login with your new credentials to continue.");
+                document.getElementById('registerForm').reset();
+                btn.innerHTML = originalBtn;
+                btn.disabled = false;
+                showForm('login');
+            }
+        }
+
+        async function handleForgotPassword() {
+            const email = document.getElementById('forgotEmail').value;
+            const pass = document.getElementById('newPassword').value;
+            const errorDiv = document.getElementById('forgotError');
+            const btn = document.getElementById('forgotBtn');
+            const originalBtn = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating Securely...';
+            btn.disabled = true;
+            errorDiv.classList.add('d-none');
+
+            const result = await HealthProApp.resetPassword(email, pass);
+
+            if(result.success) {
+                errorDiv.innerHTML = '<i class="fas fa-check-circle me-1"></i> ' + result.message;
+                errorDiv.classList.remove('text-danger', 'd-none');
+                errorDiv.classList.add('text-success');
+                setTimeout(() => {
+                    document.getElementById('forgotForm').reset();
+                    showForm('login');
+                }, 2000);
+            } else {
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i> ' + (result.message || "Something went wrong.");
+                errorDiv.classList.remove('text-success', 'd-none');
+                errorDiv.classList.add('text-danger');
+            }
+            btn.innerHTML = originalBtn;
+            btn.disabled = false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('healthProUser')) {
+                window.location.href = 'dashboard.html';
+            }
+            
+            const inputs = document.querySelectorAll('.form-floating');
+            inputs.forEach((el, index) => {
+                el.style.animationDelay = (0.3 + (index * 0.1)) + 's';
+                el.classList.add('slide-up');
+            });
+        });
+    </script>
+</body>
+</html>

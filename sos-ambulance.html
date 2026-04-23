@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthPro - SOS Ambulance</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #ambulanceMap {
+            height: 60vh;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 1; /* Keep map behind sticky navbar */
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom sticky-top border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-heartbeat text-danger"></i> Health<span class="text-danger fw-bold">Pro</span> <span class="badge bg-danger ms-2 heartbeat-animation">SOS MODE</span>
+            </a>
+            <div class="ms-auto pe-none">
+                <a class="nav-link fw-bold text-dark" href="dashboard.html"><i class="fas fa-arrow-left me-1"></i> Exit SOS</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4 min-vh-100">
+        
+        <div class="row mb-4">
+            <div class="col-12 text-center fade-in">
+                <h2 class="fw-bold text-danger"><i class="fas fa-satellite-dish me-2"></i>Live SOS Tracking</h2>
+                <p class="text-muted">Locating your GPS and dispatching the nearest ambulance...</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10 position-relative">
+                
+                <!-- Status Overlay Card -->
+                <div id="sosStatusCard" class="card position-absolute top-0 start-50 translate-middle-x mt-3 shadow-lg border-0" style="z-index: 1000; width: 90%; max-width: 400px; border-radius: 1rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);">
+                    <div class="card-body text-center py-3">
+                        <div id="sosLoader" class="spinner-border text-danger mb-2" role="status"></div>
+                        <h5 class="fw-bold text-dark mb-1" id="sosStatusText">Acquiring GPS Signal...</h5>
+                        <p class="text-muted small mb-0 fw-semibold" id="sosEtaText">Please allow location access</p>
+                        
+                        <div id="dispatchControls" class="d-none mt-3">
+                            <button class="btn btn-danger btn-lg rounded-pill fw-bold w-100 shadow-sm" onclick="HealthProApp.triggerAmbulance()">
+                                <i class="fas fa-siren-on me-2"></i>Dispatch Ambulance Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaflet Map Container -->
+                <div id="ambulanceMap" class="w-100"></div>
+
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Modals -->
+    <div class="modal fade" id="ambulanceArrivedModal" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-0 text-center p-4">
+                <h1 class="text-success mb-3"><i class="fas fa-check-circle fa-2x"></i></h1>
+                <h3 class="fw-bold text-dark mb-2">Ambulance Arrived!</h3>
+                <p class="text-muted">The paramedic team has reached your GPS location. Please stay calm and look for flashing lights outside.</p>
+                <button class="btn btn-primary-custom w-100 mt-3" onclick="window.location.href='booking-history.html'">View Booking History</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            HealthProApp.initSosMap();
+        });
+    </script>
+</body>
+</html>

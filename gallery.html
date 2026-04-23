@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthPro - Image Gallery</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4fd 0%, #e1e9f6 100%);
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #0b5ed7;
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        p.subtitle {
+            color: #666;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            border-left: 5px solid #0b5ed7;
+            padding-left: 15px;
+            margin: 40px 0 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-info {
+            padding: 15px;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 5px;
+            color: #1a202c;
+        }
+
+        .item-tag {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🖼️ HealthPro Image Gallery</h1>
+        <p class="subtitle">A visual collection of all our Doctors, Nurses, and Medicines added to the system.</p>
+    </header>
+
+    <div class="container">
+        <div id="gallery-container">
+            <div class="loading">Loading gallery... Please ensure your backend server is running.</div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000'; // Make sure this matches your backend port
+
+        async function fetchAndRenderData() {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = '';
+
+            try {
+                // Fetch all data in parallel
+                const [doctorsRes, nursesRes, medicinesRes] = await Promise.all([
+                    fetch(`${API_BASE}/api/doctors`),
+                    fetch(`${API_BASE}/api/nurses`),
+                    fetch(`${API_BASE}/api/medicines`)
+                ]);
+
+                const doctorsData = await doctorsRes.json();
+                const nursesData = await nursesRes.json();
+                const medicinesData = await medicinesRes.json();
+
+                renderSection(container, 'Doctors', doctorsData.data, 'specialty');
+                renderSection(container, 'Nurses', nursesData.data, 'type');
+                renderSection(container, 'Medicines', medicinesData.data, 'category');
+
+            } catch (error) {
+                container.innerHTML = `<div class="loading" style="color: red;">Error loading data. Is your backend (node server.js) running on port 5000?</div>`;
+                console.error(error);
+            }
+        }
+
+        function renderSection(container, title, items, tagKey) {
+            if (!items || items.length === 0) return;
+
+            // Section title
+            const titleEl = document.createElement('h2');
+            titleEl.className = 'section-title';
+            titleEl.innerText = title;
+            container.appendChild(titleEl);
+
+            // Grid
+            const grid = document.createElement('div');
+            grid.className = 'gallery-grid';
+
+            items.forEach(item => {
+                const url = item.image || 'https://via.placeholder.com/300x200?text=No+Image';
+                const tagValue = item[tagKey] || 'General';
+
+                grid.innerHTML += `
+                    <div class="gallery-item">
+                        <img src="${url}" alt="${item.name}">
+                        <div class="item-info">
+                            <h3 class="item-name">${item.name}</h3>
+                            <span class="item-tag">${tagValue}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.appendChild(grid);
+        }
+
+        window.onload = fetchAndRenderData;
+    </script>
+</body>
+</html>
